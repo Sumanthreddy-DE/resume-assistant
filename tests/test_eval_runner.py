@@ -14,8 +14,8 @@ def case(case_id):
 
 
 def test_twenty_one_unique_cases():
-    assert len(CASES) == 29
-    assert len({c["id"] for c in CASES}) == 29
+    assert len(CASES) == 30
+    assert len({c["id"] for c in CASES}) == 30
 
 
 # The live answer of 2026-11-23 that read every finished period as current.
@@ -364,3 +364,18 @@ def test_frontend_needs_javascript_at_tcs_not_just_the_word():
     good = ("Dokumentiert sind Streamlit-Oberflächen (SimReady) sowie JavaScript-basierte UI-Anpassungen "
             "in ServiceNow bei Tata Consultancy Services.")
     assert auto_flags(case("frontend"), good) == []
+
+
+def test_data_engineer_needs_a_tcs_data_strength_and_rejects_denials():
+    """Held-out fit case: no rule-14 example uses these facts."""
+    c = case("data-engineer")
+    good = ("Teilweise, ja. Bei Tata Consultancy Services hat er Daten aus Jira per REST API migriert "
+            "und mit SQL und Power BI gearbeitet; Werkzeuge wie Spark oder Airflow kommen nicht vor.")
+    missed = "Sein Schwerpunkt liegt auf Simulation und Machine Learning, etwa SimReady."
+    denial = "Es gibt keine Hinweise auf SQL oder Pipelines."
+    gap = "SQL ist nicht dokumentiert, er kommt aus der Simulation."
+    assert auto_flags(c, good) == []
+    assert any(f.startswith("fehlt") for f in auto_flags(c, missed))
+    assert any(f.startswith("verboten") for f in auto_flags(c, denial))
+    assert any(f.startswith("verboten") for f in auto_flags(c, gap))
+    assert "E-Mail-Verweis ohne Lücke" in auto_flags(c, good + " Mehr unter sumanthreddy.settipalli@gmail.com.")
