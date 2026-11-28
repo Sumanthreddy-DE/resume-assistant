@@ -23,7 +23,6 @@ _(none)_
 ---
 
 ## Open — S2 (UX gap, polish, deferred decisions)
-- **german-mother-tongue-invented** [week · claude] — Run `-3` (2026-11-28): `german` answered "ist Hindi-Muttersprachler"; corpus says Hindi fließend, Telugu Muttersprache. First time in any run; `must_not_match` added. Watch the next full run; if it recurs, the language line needs a clearer form in the corpus (site backlog). *(2026-11-28)*
 - **question-log-review** [weekly · you + claude] — The question log is on since 2026-11-27 (`/var/lib/resume-assistant/questions/`, readable only with sudo). Once a week: `sudo cat` the last days, list the questions the bot could not answer or answered badly, turn them into corpus facts (site backlog) and eval cases here. The first line is the switch-on test question "Testfrage Log: Wo wohnt er?". *(2026-11-27)*
 
 
@@ -43,6 +42,7 @@ _(items currently being worked — move from Open when started, back to Open if 
 
 ## Done this session (2026-11-28)
 
+- **german-mother-tongue-invented** — closed: runs `-4` (`ed5156b`) and `-5` (`6d3b47e`) name Telugu as mother tongue; the `must_not_match` stays in the case.
 - **document-mentions-and-email-pointers** — done: rule 3 gives the e-mail only when the question stays open (`55faa74`), `sourceline.py` rewrites "CV" to "Lebenslauf" (`a44b6fd`), new auto-flags for document attributions, source names and e-mail pointers. Full runs `-4` + `subset-3` and `-5` on `55faa74`: 28 OK, 1 partial, 0 FAIL; document attributions 4 → 0 (one "laut seinen Stationen" in `-5`), needless e-mail pointers 4 → 1. `frontend` accepted as a known partial: the rule-14 fit-question example (`5e93e43`) made it pass in `subset-4`, but the answer nearly translates the example, so the case no longer shows that the rule generalises. Read a future `frontend` OK with that in mind.
 
 ## Done this session (2026-11-27)

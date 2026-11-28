@@ -16,7 +16,7 @@ FastAPI + Anthropic backend for "Fragen an meinen Lebenslauf" on sumanthreddy.de
 
 ## Resume here
 
-- Around 2026-12-05: review the question log (`question-log-review`), then run one full eval and grade it; that run also checks prompt `364896d` and closes `document-mentions-and-email-pointers`. Handoff: harness/sessions/resume-assistant/2026-11-28-colleague-tone-evals-session.tmp
+- Around 2026-12-05: review the question log (`question-log-review`), then one full 30-case eval on prompt `5e93e43`, hand-graded; check `frontend` and `data-engineer` end without the e-mail. One live eval at a time. Handoff: harness/sessions/resume-assistant/2026-11-28-fit-example-evals-session.tmp
 
 ## Pipeline
 
@@ -29,4 +29,6 @@ FastAPI + Anthropic backend for "Fragen an meinen Lebenslauf" on sumanthreddy.de
 
 ## Done
 
+- 2026-11-28 — full run on `55faa74` 28 OK, 1 partial, 0 FAIL (`6d3b47e`); rule-14 fit example `5e93e43` deployed, subset 4 OK (`621547e`); held-out `data-engineer` case (`119ad94`), first run OK (`1b19bf2`); `german-mother-tongue-invented` closed (no recurrence in runs -4, -5).
+- 2026-11-28 — previous Resume here (full eval checking `364896d`, close `document-mentions-and-email-pointers`) done: runs -4/-5 and `091b0ce`.
 - 2026-11-28 — colleague tone (`e461864`), date-aware periods, source-line rewrite (`9c5906e`), answer-language hint (`70dbdac`), question log on; full run 24 OK, 5 partial, 0 FAIL (`84f50e7`); prompt `364896d` deployed.
