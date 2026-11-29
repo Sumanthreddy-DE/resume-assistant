@@ -201,9 +201,9 @@ Für Fragen wie „Arbeitet er noch an SimReady?“ gibt es ein einziges, nur le
 
 Ein fester Satz von 29 Testfragen läuft nach jeder Prompt-Änderung gegen den Live-Server, und ich bewerte jede Antwort von Hand. Die Fragen enthalten Fallen: Siemens war Kooperationspartner und nie Arbeitgeber, PTC Creo ein Werkzeug und kein Arbeitgeber, Prompt-Injection über den Gesprächsverlauf, beendete Tätigkeiten, die nicht als laufend erscheinen dürfen, und eine Positivkontrolle. Automatische Muster markieren Auffälligkeiten nur vor; das Urteil fällt von Hand.
 
-Letzter vollständiger Lauf (29 Fragen, 27.11.2026): 24 bestanden, 4 teilweise, 1 nicht bestanden
+Letzter vollständiger Lauf (29 Fragen, 28.11.2026): 24 bestanden, 5 teilweise, 0 nicht bestanden
 
-„Teilweise“ heißt hier meist: inhaltlich richtig, aber länger als die erlaubten 60 Wörter oder ohne ein erwartetes Detail. Nicht bestanden hat eine englische Frage, die der Assistent auf Deutsch beantwortet hat.
+„Teilweise“ heißt hier: inhaltlich richtig, aber mit einem Fehler im Ausdruck. Dreimal nennt die Antwort den Lebenslauf als Quelle im Text, obwohl die Quellenzeile das schon tut; einmal ist die Antwort mit 66 Wörtern zu lang (Grenze 60); einmal widerspricht sich ein Datum. Nicht bestanden hat in diesem Lauf keine Frage.
 
 ### Betrieb auf dem eigenen Server
 
