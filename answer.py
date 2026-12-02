@@ -67,6 +67,12 @@ class CorpusCache:
 
 RANGE = re.compile(r"\b(\d{2})/(\d{4})\s*[–-]\s*(?:(\d{2})/(\d{4})|(heute))")
 SINCE = re.compile(r"\bseit (\d{2})/(\d{4})")
+# A single month on a case-study "Kontext:" line is a period too ("Eigenes Projekt · 11/2026").
+# Single months elsewhere ("Master 08/2026", "(09/2024, Projekt)", a talk date) are events.
+SINGLE = re.compile(
+    r"^(Kontext:[^\n]*?)(?<![\d/])(?<![–-])(?<![–-]\s)(?<!seit\s)(\d{2})/(\d{4})(?![\d/])(?!\s*[–-])",
+    re.MULTILINE,
+)
 
 
 def annotate_periods(corpus, today):
@@ -83,8 +89,13 @@ def annotate_periods(corpus, today):
         running = match.group(5) is not None or (int(match.group(4)), int(match.group(3))) >= now
         return f"{match.group(0)} · {'laufend' if running else 'abgeschlossen'}"
 
+    def mark_single(match):
+        running = (int(match.group(3)), int(match.group(2))) >= now
+        return f"{match.group(0)} · {'laufend' if running else 'abgeschlossen'}"
+
     corpus = RANGE.sub(mark, corpus)
-    return SINCE.sub(lambda m: f"{m.group(0)} · laufend", corpus)
+    corpus = SINCE.sub(lambda m: f"{m.group(0)} · laufend", corpus)
+    return SINGLE.sub(mark_single, corpus)
 
 
 def build_system(corpus, today=None):

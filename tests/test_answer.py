@@ -168,6 +168,33 @@ def test_a_period_ending_this_month_is_still_running():
     assert answer.annotate_periods("(09/2025 – 10/2026)", date(2026, 11, 1)) == "(09/2025 – 10/2026 · abgeschlossen)"
 
 
+def test_a_single_month_on_a_kontext_line_is_marked():
+    line = "Kontext: Eigenes Projekt · 11/2026"
+    assert answer.annotate_periods(line, date(2026, 12, 2)) == "Kontext: Eigenes Projekt · 11/2026 · abgeschlossen"
+    assert answer.annotate_periods(line, date(2026, 11, 23)) == "Kontext: Eigenes Projekt · 11/2026 · laufend"
+
+
+def test_kontext_ranges_and_seit_lines_are_marked_once():
+    corpus = (
+        "Kontext: Masterarbeit, FAU · 10/2025 – 02/2026\n"
+        "Kontext: Eigenes Projekt, GitHub · seit 03/2026\n"
+        "Kontext: Freiberuflich · 04/2026 – heute\n"
+    )
+    assert answer.annotate_periods(corpus, date(2026, 12, 2)) == (
+        "Kontext: Masterarbeit, FAU · 10/2025 – 02/2026 · abgeschlossen\n"
+        "Kontext: Eigenes Projekt, GitHub · seit 03/2026 · laufend\n"
+        "Kontext: Freiberuflich · 04/2026 – heute · laufend\n"
+    )
+
+
+def test_single_months_outside_kontext_lines_stay_unmarked():
+    corpus = (
+        "- Status: Studium abgeschlossen (Master 08/2026), sucht eine Festanstellung\n"
+        "#### Minimierung der Spitzenleistung unter harmonischen Lasten (09/2024, Projekt)\n"
+    )
+    assert answer.annotate_periods(corpus, date(2026, 12, 2)) == corpus
+
+
 def test_build_system_annotates_the_cached_corpus():
     system = answer.build_system("Tutor (09/2025 – 08/2026)", today=date(2026, 11, 23))
     assert "Tutor (09/2025 – 08/2026 · abgeschlossen)" in system[0]["text"]
