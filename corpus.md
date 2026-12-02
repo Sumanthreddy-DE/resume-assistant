@@ -99,6 +99,8 @@ Deutsch – B2 (Zertifikat in Vorbereitung) · Englisch – C1 (fließend) · Hi
 
 ## Fallstudie PINN
 
+Kontext: Masterarbeit, FAU · 10/2025 – 02/2026
+
 Titel: Grenzflächenparameter in Verbundwerkstoffen per PINN bestimmen
 
 Die wichtigste Entscheidung: die Homogenisierungsgleichungen direkt in die Verlustfunktion einzubauen, statt das Netz nur auf Daten zu trainieren. So prüft jeder Trainingsschritt, ob die vorhergesagten Parameter die Steifigkeiten wirklich ergeben.
@@ -127,7 +129,11 @@ Rekonstruktionsfehler unter 5 % in 33 von 36 Konfigurationen der strukturierten 
 
 Im strukturierten Sweep über Steifigkeitsverhältnis und Volumenanteil liegen 33 von 36 Konfigurationen unter der 5-%-Schwelle, außerhalb extrem weicher Partikel meist unter 2 %. Genau genug, um aufwendige FE-Detailmodelle der Interphase in Parameterstudien durch das schnelle Grenzflächenmodell zu ersetzen.
 
+Werkzeuge: PyTorch, PINN, DeepONet, Mori-Tanaka-Homogenisierung, NumPy, SciPy
+
 ## Fallstudie SimReady
+
+Kontext: Eigenes Projekt, GitHub · seit 03/2026
 
 Titel: SimReady: KI-Copilot für FEA-Vorverarbeitung und CAD-Generierung
 
@@ -159,7 +165,11 @@ Im zweiten Projektstrang bewertet SimReady KI-generierte CAD-Modelle. Dafür hab
 
 Entscheidend für die Praxis: Jedes generierte Bauteil läuft anschließend automatisch durch den SimReady-Checker. Dabei erkennt der Checker Selbstüberschneidungen, zu dünne Wände und ungültige Solids, die eine reine Voxel-IoU-Metrik komplett übersieht (zum Beispiel ein Bauteil mit sehr gutem IoU von 0,83, das sich selbst durchdringt). Aktuell baue ich diese Brücke zu einem 150-Prompt-Text-to-CAD-Benchmark für Konstruktionsregeln (ISO-Durchgangslöcher, NEMA-Flanschbilder, Mindestwandstärken) aus, um den Geometrie-Checker als direktes Reward-Signal im Reinforcement Learning (GRPO) zu nutzen.
 
+Werkzeuge: PyTorch Geometric (GraphSAGE), pythonocc (OpenCascade), Qwen2.5-VL (QLoRA), CadQuery, Multi-Turn-LLM-Agent & RAG, Streamlit
+
 ## Fallstudie NX → Simscape
+
+Kontext: KTmfk, FAU · 04/2025 – 02/2026
 
 Titel: Von der NX-Baugruppe zum simulationsfähigen Simscape-Modell
 
@@ -173,7 +183,7 @@ Sie liest Geometrie und Zwangsbedingungen über die NXOpen API direkt aus der Ba
 
 ### Zuordnung als Klassifikationsproblem
 
-Diese Zuordnung übernimmt ein Klassifikationsmodell auf 41 Constraint-Merkmalen je Bauteilpaar, validiert auf das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.
+Diese Zuordnung übernimmt ein Transformer-Modell in TensorFlow: Es klassifiziert auf 41 Constraint-Merkmalen je Bauteilpaar das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.
 
 ### Die Pipeline prüft sich selbst
 
@@ -181,7 +191,11 @@ Zum Schluss vergleicht sie die Gelenkpositionen in NX und in Simscape. Weicht et
 
 Aus Stunden manueller Übertragung werden Minuten
 
+Werkzeuge: TensorFlow, NXOpen API, Siemens NX, PTC Creo, MATLAB Simscape
+
 ## Fallstudie Lebenslauf-Assistent
+
+Kontext: Eigenes Projekt · seit 10/2026
 
 Titel: Fragen an meinen Lebenslauf: Chat-Assistent mit Quellenbindung
 
@@ -209,7 +223,11 @@ Letzter vollständiger Lauf (29 Fragen, 28.11.2026): 24 bestanden, 5 teilweise, 
 
 Das Backend ist eine FastAPI-Anwendung, die Antworten als NDJSON streamt. Sie läuft als abgeschotteter systemd-Dienst hinter Caddy auf einem selbst administrierten Server in Deutschland. Gegen Missbrauch und Kosten gibt es Grenzen pro Anfrage, höchstens zehn Fragen pro zehn Minuten und IP-Adresse, eine tägliche Obergrenze, einen eigenen API-Schlüssel mit Ausgabenlimit und einen Ausschalter. Fällt der Server aus oder greift eine Grenze, zeigt die Seite eine vorbereitete Antwort mit Hinweis, nie eine Fehlermeldung. Was gespeichert wird, steht im Datenschutz.
 
+Werkzeuge: Python, FastAPI, Claude, NDJSON-Streaming, Caddy, systemd
+
 ## Fallstudie text-to-cad-rl
+
+Kontext: Eigenes Projekt · 11/2026
 
 Titel: text-to-cad-rl: RL-Umgebung für Text-zu-CAD
 
@@ -237,7 +255,11 @@ Vier offene Sprachmodelle liefen mit je fünf Durchläufen pro Aufgabe über den
 
 Bei expliziten Aufgaben steht jedes Maß im Text, für die Motorplatte also 42 × 42 × 5 mm, eine 22,5-mm-Mittelbohrung und vier 3,4-mm-Bohrungen im 31-mm-Quadrat. Bei Ingenieursaufgaben muss das Modell diese Zahlen selbst aus Normen und Passungen ableiten, aus „NEMA 17“ und „M3“. Bei allen vier Modellen schließt das gepaarte 95-%-Bootstrap-Intervall der Lücke die Null aus; bei den Frontier-Modellen ist die Lücke klein und nicht gesichert. Genau diesen Übersetzungsschritt belohnt die Umgebung. Ein Modell wurde mit ihr noch nicht trainiert: Gebaut, validiert und evaluiert ist die Umgebung, ein RL-Lauf steht noch aus.
 
+Werkzeuge: Python, verifiers, OpenCASCADE (OCCT), SimReady, Prime Intellect Hub
+
 ## Fallstudie Telefonassistent
+
+Kontext: Eigenes Projekt, in Entwicklung · seit 11/2026
 
 Titel: KI-Telefonassistent für lokale Betriebe: Latenz zuerst messen
 
@@ -260,3 +282,5 @@ Gewählt sind Deepgram im Streaming-Modus, mit der Erkennung ganzer Sätze als R
 ### Runde 2: die ganze Pipeline mit Pipecat
 
 Die zweite Runde setzt die Stufen mit dem Open-Source-Framework Pipecat zu einer Pipeline zusammen. Unterbricht der Anrufer die Antwort, stoppt die Ausgabe mit den Standardeinstellungen nach rund 390 bis 500 Millisekunden, mit einer schneller reagierenden Sprachaktivitätserkennung nach 257 bis 303 Millisekunden; im Gesprächsverlauf bleiben nur die Sätze, die der Anrufer vollständig gehört hat. Eine erste Sperrliste vor dem Sprachmodell zeigt, wo die Sicherheitsprüfung sitzt: Gesperrte Anfragen erreichen das Modell gar nicht erst. Geprüft habe ich auch Lizenz und Pflege des Frameworks und ob es eine Telefonanbindung für sipgate gibt: Die gibt es nicht direkt, mögliche Wege sind notiert. Offen sind die Ende-zu-Ende-Messung mit der echten Stimme und der Wechsel des Anbieters per Konfiguration.
+
+Werkzeuge: Python, Pipecat, Deepgram, ElevenLabs, Claude, gpt-oss
