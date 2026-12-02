@@ -2,3 +2,7 @@
 __pycache__/
 .pytest_cache/
 .env
+
+# Session handoff files: kept on disk, not published
+/STATE.md
+/BACKLOG.md
